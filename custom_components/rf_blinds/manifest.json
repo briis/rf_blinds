@@ -1,6 +1,9 @@
 {
   "domain": "rf_blinds",
   "name": "RF Blinds",
+  "categories": [
+    "blinds_curtains"
+  ],
   "after_dependencies": [
     "broadlink"
   ],
