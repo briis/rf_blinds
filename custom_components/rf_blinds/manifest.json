@@ -1,0 +1,20 @@
+{
+  "domain": "rf_blinds",
+  "name": "RF Blinds",
+  "after_dependencies": [
+    "broadlink"
+  ],
+  "codeowners": [
+    "@briis"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "radio_frequency"
+  ],
+  "documentation": "https://github.com/briis/rf_blinds",
+  "integration_type": "hub",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/briis/rf_blinds/issues",
+  "requirements": [],
+  "version": "0.5.0"
+}

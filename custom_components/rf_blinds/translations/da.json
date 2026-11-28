@@ -1,0 +1,165 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "RF Blinds-fjernbetjening",
+        "description": "Vælg den RF-sender, der skal sendes igennem (f.eks. din Broadlink RM4 Pro), og hvordan Home Assistant skal tale med motorerne.",
+        "data": {
+          "transmitter": "RF-sender",
+          "remote_type": "Fjernbetjening"
+        }
+      },
+      "virtual": {
+        "title": "Ny virtuel fjernbetjening",
+        "description": "Home Assistant får sit eget fjernbetjenings-ID. Hver motor skal parres med det én gang: tryk på motorens programknap i 1 sekund (den rykker én gang), og tryk derefter på **Par** på gardinet inden for 10 sekunder.",
+        "data": {
+          "name": "Navn",
+          "remote_id": "Fjernbetjenings-ID (6 hex-cifre)"
+        },
+        "data_description": {
+          "remote_id": "Der foreslås et tilfældigt ID. Behold det, medmindre du vil genbruge et kendt ID."
+        }
+      },
+      "clone": {
+        "title": "Klon en eksisterende fjernbetjening",
+        "description": "Indlær en vilkårlig knap på fjernbetjeningen med Broadlink-integrationen (`remote.learn_command`, `command_type: rf`), og vælg den herunder eller indsæt koden. Home Assistant sender derefter præcis det samme som fjernbetjeningen, så der skal ikke parres igen.",
+        "data": {
+          "name": "Navn på fjernbetjening",
+          "broadlink_code": "Kode indlært med Broadlink",
+          "learned_code": "Eller indsæt en kode (base64, hex eller 65-bit binær)"
+        }
+      },
+      "clone_cover": {
+        "title": "Første gardin",
+        "description": "Fjernbetjening {remote_id}, adresse {mask}. Navngiv det gardin, som knappen styrer. Køretider giver positionsstyring; lad dem stå på 0 for kun op/ned/stop.",
+        "data": {
+          "name": "Navn på gardin",
+          "device_class": "Type",
+          "open_time": "Tid for at åbne",
+          "close_time": "Tid for at lukke",
+          "invert": "Byt om på op og ned"
+        }
+      },
+      "reconfigure": {
+        "title": "Omkonfigurer fjernbetjening",
+        "data": {
+          "transmitter": "RF-sender",
+          "repeats": "Gentagelser"
+        },
+        "data_description": {
+          "repeats": "Hvor mange gange hver kommando sendes. Originale fjernbetjeninger sender 8–10."
+        }
+      }
+    },
+    "error": {
+      "invalid_remote_id": "Indtast et fjernbetjenings-ID på op til 6 hex-cifre.",
+      "invalid_code": "Det er ikke en A-OK-kode. Indlær knappen igen med fjernbetjeningen tæt på Broadlink-enheden.",
+      "code_required": "Vælg en indlært kode, eller indsæt en."
+    },
+    "abort": {
+      "already_configured": "Denne fjernbetjening er allerede sat op. Tilføj flere gardiner til den med **Tilføj gardin**.",
+      "no_transmitters": "Ingen RF-sendere fundet. Opsæt først en RF-sender, f.eks. en Broadlink RM4 Pro.",
+      "no_compatible_transmitters": "Ingen RF-sender understøtter {frequency}.",
+      "reconfigure_successful": "Fjernbetjeningen er opdateret."
+    }
+  },
+  "config_subentries": {
+    "cover": {
+      "entry_type": "Gardin",
+      "initiate_flow": {
+        "user": "Tilføj gardin"
+      },
+      "step": {
+        "user_virtual": {
+          "title": "Tilføj gardin",
+          "description": "Tryk derefter på motorens programknap i 1 sekund, og tryk på **Par** på det nye gardin inden for 10 sekunder.",
+          "data": {
+            "name": "Navn",
+            "channel": "Kanal",
+            "device_class": "Type",
+            "open_time": "Tid for at åbne",
+            "close_time": "Tid for at lukke",
+            "invert": "Byt om på op og ned"
+          }
+        },
+        "user_clone": {
+          "title": "Tilføj gardin",
+          "description": "Fjernbetjening {remote_id}. Vælg den kanal, gardinet bruger på fjernbetjeningen – der skal ikke indlæres noget.",
+          "data": {
+            "name": "Navn",
+            "channel": "Kanal på fjernbetjeningen",
+            "device_class": "Type",
+            "open_time": "Tid for at åbne",
+            "close_time": "Tid for at lukke",
+            "invert": "Byt om på op og ned"
+          },
+          "sections": {
+            "advanced": {
+              "name": "Avanceret: indlært kode eller adresse",
+              "description": "Kun nødvendigt, hvis gardinet ikke reagerer på kanalen ovenfor.",
+              "data": {
+                "broadlink_code": "Kode indlært med Broadlink",
+                "learned_code": "Eller indsæt en kode",
+                "channel_mask": "Eller adressemaske (hex, f.eks. 0100)"
+              }
+            }
+          }
+        },
+        "reconfigure": {
+          "title": "Indstillinger for gardin",
+          "description": "Adresse {mask}.",
+          "data": {
+            "name": "Navn",
+            "device_class": "Type",
+            "open_time": "Tid for at åbne",
+            "close_time": "Tid for at lukke",
+            "invert": "Byt om på op og ned"
+          }
+        }
+      },
+      "error": {
+        "invalid_code": "Det er ikke en A-OK-kode.",
+        "code_required": "Vælg en kanal eller en indlært kode, eller angiv en adressemaske.",
+        "wrong_remote": "Koden tilhører en anden fjernbetjening. Tilføj den som en separat fjernbetjening i stedet.",
+        "invalid_mask": "Indtast en 16-bit hex-maske, der ikke er 0.",
+        "channel_in_use": "Et gardin på denne fjernbetjening bruger allerede den adresse."
+      },
+      "abort": {
+        "no_free_channels": "Alle 16 kanaler på denne fjernbetjening er i brug.",
+        "reconfigure_successful": "Gardinet er opdateret."
+      }
+    }
+  },
+  "selector": {
+    "remote_type": {
+      "options": {
+        "clone": "Klon en eksisterende fjernbetjening (ingen ny parring)",
+        "virtual": "Ny virtuel fjernbetjening (par hver motor én gang)"
+      }
+    },
+    "device_class": {
+      "options": {
+        "shade": "Rullegardin",
+        "curtain": "Gardin",
+        "blind": "Persienne",
+        "shutter": "Skodde",
+        "awning": "Markise"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "pair": {
+        "name": "Par"
+      },
+      "program": {
+        "name": "Send PROGRAM"
+      }
+    }
+  },
+  "exceptions": {
+    "position_unknown": {
+      "message": "Positionen er ikke kendt endnu. Åbn eller luk gardinet helt én gang først."
+    }
+  }
+}

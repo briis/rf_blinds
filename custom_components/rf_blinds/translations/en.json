@@ -1,0 +1,165 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "RF Blinds remote",
+        "description": "Choose the RF transmitter to send through (e.g. your Broadlink RM4 Pro) and how Home Assistant should talk to your motors.",
+        "data": {
+          "transmitter": "RF transmitter",
+          "remote_type": "Remote"
+        }
+      },
+      "virtual": {
+        "title": "New virtual remote",
+        "description": "Home Assistant gets its own remote ID. Each motor has to be paired with it once: press the motor's program button for 1 second (it jogs once), then press **Pair** on the curtain within 10 seconds.",
+        "data": {
+          "name": "Name",
+          "remote_id": "Remote ID (6 hex digits)"
+        },
+        "data_description": {
+          "remote_id": "A random ID is suggested. Keep it unless you want to reuse a known one."
+        }
+      },
+      "clone": {
+        "title": "Clone an existing remote",
+        "description": "Learn any button of the remote with the Broadlink integration (`remote.learn_command`, `command_type: rf`), then pick it below or paste the code. Home Assistant then sends exactly what that remote sends, so no re-pairing is needed.",
+        "data": {
+          "name": "Remote name",
+          "broadlink_code": "Code learned with Broadlink",
+          "learned_code": "Or paste a code (base64, hex or 65-bit binary)"
+        }
+      },
+      "clone_cover": {
+        "title": "First curtain",
+        "description": "Remote {remote_id}, address {mask}. Name the curtain this button controls. Travel times enable position control; leave them at 0 for open/close/stop only.",
+        "data": {
+          "name": "Curtain name",
+          "device_class": "Type",
+          "open_time": "Opening time",
+          "close_time": "Closing time",
+          "invert": "Swap open and close"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure remote",
+        "data": {
+          "transmitter": "RF transmitter",
+          "repeats": "Frame repeats"
+        },
+        "data_description": {
+          "repeats": "How many times each command frame is sent. Original remotes send 8–10."
+        }
+      }
+    },
+    "error": {
+      "invalid_remote_id": "Enter a remote ID of up to 6 hex digits.",
+      "invalid_code": "That is not an A-OK code. Learn the button again, holding the remote close to the Broadlink.",
+      "code_required": "Pick a learned code or paste one."
+    },
+    "abort": {
+      "already_configured": "This remote is already set up. Add more curtains to it with **Add curtain**.",
+      "no_transmitters": "No RF transmitters found. Set up an RF transmitter first, for example a Broadlink RM4 Pro.",
+      "no_compatible_transmitters": "No RF transmitter supports {frequency}.",
+      "reconfigure_successful": "Remote updated."
+    }
+  },
+  "config_subentries": {
+    "cover": {
+      "entry_type": "Curtain",
+      "initiate_flow": {
+        "user": "Add curtain"
+      },
+      "step": {
+        "user_virtual": {
+          "title": "Add curtain",
+          "description": "After adding it, press the motor's program button for 1 second, then press **Pair** on the new curtain within 10 seconds.",
+          "data": {
+            "name": "Name",
+            "channel": "Channel",
+            "device_class": "Type",
+            "open_time": "Opening time",
+            "close_time": "Closing time",
+            "invert": "Swap open and close"
+          }
+        },
+        "user_clone": {
+          "title": "Add curtain",
+          "description": "Remote {remote_id}. Pick the channel the curtain uses on the remote: nothing has to be learned.",
+          "data": {
+            "name": "Name",
+            "channel": "Channel on the remote",
+            "device_class": "Type",
+            "open_time": "Opening time",
+            "close_time": "Closing time",
+            "invert": "Swap open and close"
+          },
+          "sections": {
+            "advanced": {
+              "name": "Advanced: learned code or address",
+              "description": "Only needed if the curtain doesn't react to the channel above.",
+              "data": {
+                "broadlink_code": "Code learned with Broadlink",
+                "learned_code": "Or paste a code",
+                "channel_mask": "Or address mask (hex, e.g. 0100)"
+              }
+            }
+          }
+        },
+        "reconfigure": {
+          "title": "Curtain settings",
+          "description": "Address {mask}.",
+          "data": {
+            "name": "Name",
+            "device_class": "Type",
+            "open_time": "Opening time",
+            "close_time": "Closing time",
+            "invert": "Swap open and close"
+          }
+        }
+      },
+      "error": {
+        "invalid_code": "That is not an A-OK code.",
+        "code_required": "Pick a channel or a learned code, or enter an address mask.",
+        "wrong_remote": "That code belongs to a different remote. Add it as a separate remote instead.",
+        "invalid_mask": "Enter a non-zero 16-bit hex mask.",
+        "channel_in_use": "A curtain on this remote already uses that address."
+      },
+      "abort": {
+        "no_free_channels": "All 16 channels on this remote are in use.",
+        "reconfigure_successful": "Curtain updated."
+      }
+    }
+  },
+  "selector": {
+    "remote_type": {
+      "options": {
+        "clone": "Clone an existing remote (no re-pairing)",
+        "virtual": "New virtual remote (pair each motor once)"
+      }
+    },
+    "device_class": {
+      "options": {
+        "shade": "Roller blind",
+        "curtain": "Curtain",
+        "blind": "Venetian blind",
+        "shutter": "Shutter",
+        "awning": "Awning"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "pair": {
+        "name": "Pair"
+      },
+      "program": {
+        "name": "Send PROGRAM"
+      }
+    }
+  },
+  "exceptions": {
+    "position_unknown": {
+      "message": "The position is not known yet. Open or close the curtain fully once first."
+    }
+  }
+}

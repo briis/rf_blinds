@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "button": {
+      "pair": {
+        "default": "mdi:link-variant"
+      },
+      "program": {
+        "default": "mdi:cog-transfer"
+      }
+    }
+  }
+}
