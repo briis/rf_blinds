@@ -219,7 +219,7 @@ Don't copy files from `.storage` between systems by hand.
 **Up and down work, but STOP doesn't.**
 - Update to 0.4.0 or later. Earlier versions didn't send the "button released" frames.
 
-**"That is not an A-OK code" when cloning.**
+**"That code isn't from a supported blind remote" when cloning.**
 - The capture didn't contain a complete A-OK frame. Learn the button again, holding the remote close to the Broadlink. Broadlink RF learning can take a few attempts.
 - If it keeps failing, your motors might use a different protocol. Please open an issue with the learned code.
 

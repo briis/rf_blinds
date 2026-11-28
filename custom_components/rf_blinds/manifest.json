@@ -19,5 +19,5 @@
   "iot_class": "assumed_state",
   "issue_tracker": "https://github.com/briis/rf_blinds/issues",
   "requirements": [],
-  "version": "0.5.0"
+  "version": "0.5.1"
 }

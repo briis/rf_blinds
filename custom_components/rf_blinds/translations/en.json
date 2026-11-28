@@ -53,7 +53,7 @@
     },
     "error": {
       "invalid_remote_id": "Enter a remote ID of up to 6 hex digits.",
-      "invalid_code": "That is not an A-OK code. Learn the button again, holding the remote close to the Broadlink.",
+      "invalid_code": "That code isn't from a supported blind remote. Learn the button again, holding the remote close to the Broadlink.",
       "code_required": "Pick a learned code or paste one."
     },
     "abort": {
@@ -118,7 +118,7 @@
         }
       },
       "error": {
-        "invalid_code": "That is not an A-OK code.",
+        "invalid_code": "That code isn't from a supported blind remote.",
         "code_required": "Pick a channel or a learned code, or enter an address mask.",
         "wrong_remote": "That code belongs to a different remote. Add it as a separate remote instead.",
         "invalid_mask": "Enter a non-zero 16-bit hex mask.",

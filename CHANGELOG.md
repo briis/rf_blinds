@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions before 0.5.0 were development versions, tested on a single setup and never released. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-11-28
+
+### Changed
+- Devices show **RF Blinds** as manufacturer instead of "A-OK", and the "not a valid code" errors no longer name the protocol. Existing devices update after a restart; nothing has to be set up again.
+
 ## [0.5.0] - 2026-11-28
 
 ### Changed
@@ -52,4 +57,5 @@ All notable changes to this project are documented here. Versions before 0.5.0 w
 - Time-based position control, swap open/close, frame repeats setting.
 - English and Danish translations.
 
+[0.5.1]: https://github.com/briis/rf_blinds/releases/tag/v0.5.1
 [0.5.0]: https://github.com/briis/rf_blinds/releases/tag/v0.5.0

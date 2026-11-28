@@ -16,3 +16,27 @@ async def test_has_brand_assets(hass: HomeAssistant) -> None:
         "dark_icon.png",
         "dark_icon@2x.png",
     }
+
+
+def test_no_protocol_name_in_ui() -> None:
+    """The UI says RF Blinds; 'A-OK' only names the protocol in the docs."""
+    import json
+    from pathlib import Path
+
+    base = Path(__file__).parent.parent / "custom_components" / "rf_blinds"
+    for path in (base / "translations").glob("*.json"):
+        assert "A-OK" not in path.read_text(), path.name
+    manifest = json.loads((base / "manifest.json").read_text())
+    assert "A-OK" not in manifest["name"]
+
+
+async def test_device_manufacturer(hass: HomeAssistant, mock_rf_entity) -> None:
+    """Remote and curtain devices show RF Blinds as manufacturer."""
+    from homeassistant.helpers import device_registry as dr
+
+    from .conftest import make_entry, setup_entry
+
+    entry = await setup_entry(hass, make_entry())
+    devices = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+    assert len(devices) == 2
+    assert {d.manufacturer for d in devices} == {"RF Blinds"}

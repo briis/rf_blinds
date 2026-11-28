@@ -55,7 +55,7 @@ class AOKEntity(RadioFrequencyTransmitterConsumerEntity):
         self._channel_mask: int = subentry.data[CONF_CHANNEL_MASK]
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"{entry.entry_id}_{subentry.subentry_id}")},
-            manufacturer="A-OK",
+            manufacturer="RF Blinds",
             model="RF motor",
             model_id=format_mask(self._channel_mask),
             name=subentry.title,

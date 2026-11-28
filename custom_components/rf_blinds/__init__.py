@@ -23,7 +23,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     remote = dr.async_get(hass).async_get_or_create(
         config_entry_id=entry.entry_id,
         identifiers={(DOMAIN, entry.entry_id)},
-        manufacturer="A-OK",
+        manufacturer="RF Blinds",
         model=(
             "Virtual remote"
             if entry.data[CONF_REMOTE_TYPE] == REMOTE_TYPE_VIRTUAL

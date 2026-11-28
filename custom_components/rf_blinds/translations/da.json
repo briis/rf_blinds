@@ -53,7 +53,7 @@
     },
     "error": {
       "invalid_remote_id": "Indtast et fjernbetjenings-ID på op til 6 hex-cifre.",
-      "invalid_code": "Det er ikke en A-OK-kode. Indlær knappen igen med fjernbetjeningen tæt på Broadlink-enheden.",
+      "invalid_code": "Koden er ikke fra en understøttet gardinfjernbetjening. Indlær knappen igen med fjernbetjeningen tæt på Broadlink-enheden.",
       "code_required": "Vælg en indlært kode, eller indsæt en."
     },
     "abort": {
@@ -118,7 +118,7 @@
         }
       },
       "error": {
-        "invalid_code": "Det er ikke en A-OK-kode.",
+        "invalid_code": "Koden er ikke fra en understøttet gardinfjernbetjening.",
         "code_required": "Vælg en kanal eller en indlært kode, eller angiv en adressemaske.",
         "wrong_remote": "Koden tilhører en anden fjernbetjening. Tilføj den som en separat fjernbetjening i stedet.",
         "invalid_mask": "Indtast en 16-bit hex-maske, der ikke er 0.",
