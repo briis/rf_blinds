@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+  <img src="https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg" alt="Marketplace: custom repository">
   <a href="https://github.com/briis/rf_blinds/actions/workflows/validate.yml"><img src="https://github.com/briis/rf_blinds/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
   <a href="https://github.com/briis/rf_blinds/releases"><img src="https://img.shields.io/github/v/release/briis/rf_blinds" alt="Release"></a>
   <img src="https://img.shields.io/badge/Home%20Assistant-2026.11%2B-blue" alt="Home Assistant 2026.11+">
@@ -77,11 +77,10 @@ A remote in RF Blinds is a **24-bit remote ID** plus the RF transmitter to send 
 
 ## Installation
 
-### HACS (recommended)
+### Marketplace (recommended)
 
-1. HACS → ⋮ → **Custom repositories** → add `https://github.com/briis/rf_blinds` with type **Integration**.
-2. Search for **RF Blinds** and install it.
-3. Restart Home Assistant.
+1. **Settings → Marketplace → Add from link**, and enter `https://github.com/briis/rf_blinds` with type **Integration**.
+2. Install **RF Blinds**. If Home Assistant asks for a restart, restart it.
 
 ### Manual
 

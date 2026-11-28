@@ -7,7 +7,7 @@ All notable changes to this project are documented here. Versions before 0.5.0 w
 ### Changed
 - Renamed the integration from *A-OK RF Covers* (`aok_covers`) to **RF Blinds** (`rf_blinds`). Because the domain changed, existing setups have to be removed and added again (no relearning needed, see the README).
 - Default names are neutral ("Remote", "Home Assistant remote") instead of brand names.
-- README rewritten.
+- README rewritten. Installation uses the Home Assistant Marketplace (Settings → Marketplace → Add from link).
 
 ### Added
 - Brand icons (light and dark, 1× and 2×) in `custom_components/rf_blinds/brand`, picked up by Home Assistant 2026.11 automatically. SVG sources in `assets/`.
