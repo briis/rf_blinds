@@ -219,6 +219,14 @@ Don't copy files from `.storage` between systems by hand.
 **Up and down work, but STOP doesn't.**
 - Update to 0.4.0 or later. Earlier versions didn't send the "button released" frames.
 
+**A curtain only moves a little per press, and only runs when the button is held.**
+- The motor is in *jog mode* (step mode, meant for tilting venetian blinds). It behaves the same with the original remote, so it isn't the integration. Switch it back to continuous mode with the original remote, without a reset:
+  1. Select the curtain's channel and hold **STOP for 5 seconds** until the motor jogs once (setting mode).
+  2. Press **STOP** once briefly. The motor jogs once to confirm.
+
+  The setting is a toggle: if the curtain was in continuous mode, repeat it to switch back.
+- If the curtain stays in jog mode, its top and bottom limits are probably not set. A motor without limits always runs in jog mode. Set the limits as described in the motor's manual.
+
 **"That code isn't from a supported blind remote" when cloning.**
 - The capture didn't contain a complete A-OK frame. Learn the button again, holding the remote close to the Broadlink. Broadlink RF learning can take a few attempts.
 - If it keeps failing, your motors might use a different protocol. Please open an issue with the learned code.
@@ -256,7 +264,7 @@ Broadlink has no public cloud API. And it isn't needed: the app's curtains hold 
 Use the standard cover actions with several targets, an area or a group. The A-OK protocol can also address several channels in one frame. If you need that, please open a feature request.
 
 **Does it work with other RF transmitters than Broadlink?**
-It works with any Home Assistant `radio_frequency` transmitter entity that supports 433.92 MHz OOK. The Broadlink RM4 Pro is the one it's tested with.
+It works with any Home Assistant `radio_frequency` transmitter entity that supports 433.92 MHz OOK. It's tested with a Broadlink RM4 Pro and with an ESPHome device (M5Stack Atom Lite with an FS1000A 433 MHz transmitter, using ESPHome's `ir_rf_proxy` radio frequency platform).
 
 ## Technical details
 
