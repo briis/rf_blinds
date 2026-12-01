@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Versions before 0.5.0 were development versions, tested on a single setup and never released. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `hardware/rf-transmitter`: a DIY ESPHome RF transmitter (M5Stack Atom Lite + EBYTE E07-M1101D-SMA CC1101) with parts list, wiring, ESPHome configuration (plus an FS1000A variant) and a 3D-printable enclosure (STL and OpenSCAD source). Documentation only; the integration is unchanged.
+
 ## [0.5.1] - 2026-11-28
 
 ### Changed
@@ -57,5 +62,6 @@ All notable changes to this project are documented here. Versions before 0.5.0 w
 - Time-based position control, swap open/close, frame repeats setting.
 - English and Danish translations.
 
+[Unreleased]: https://github.com/briis/rf_blinds/compare/v0.5.1...HEAD
 [0.5.1]: https://github.com/briis/rf_blinds/releases/tag/v0.5.1
 [0.5.0]: https://github.com/briis/rf_blinds/releases/tag/v0.5.0

@@ -35,6 +35,7 @@ Many motorized roller blinds and curtains are controlled by small 433.92 MHz RF 
 - [Entities](#entities)
 - [Using it in automations](#using-it-in-automations)
 - [Several Broadlinks](#several-broadlinks)
+- [Build your own transmitter](#build-your-own-transmitter)
 - [Moving to another Home Assistant](#moving-to-another-home-assistant)
 - [Troubleshooting](#troubleshooting)
 - [FAQ](#faq)
@@ -72,7 +73,7 @@ A remote in RF Blinds is a **24-bit remote ID** plus the RF transmitter to send 
 ## Requirements
 
 - **Home Assistant 2026.11** or newer.
-- An **RF transmitter entity** that supports 433.92 MHz OOK. With Broadlink, that's an **RM4 Pro** or **RM Pro**, set up with the core [Broadlink integration](https://www.home-assistant.io/integrations/broadlink/).
+- An **RF transmitter entity** that supports 433.92 MHz OOK. With Broadlink, that's an **RM4 Pro** or **RM Pro**, set up with the core [Broadlink integration](https://www.home-assistant.io/integrations/broadlink/). Or [build your own](#build-your-own-transmitter) with ESPHome.
 - Motors that use the **A-OK** protocol. If your remote is labelled A-OK, Kirsch or Sega, or the motor is an AM25 / AM24 type, it almost certainly does. The setup tells you if a learned code isn't A-OK.
 
 ## Installation
@@ -199,6 +200,12 @@ Several covers can be targeted at once. Their commands are queued per transmitte
 
 If some curtains are out of range of one Broadlink, add a second one with the core Broadlink integration. When you set up the remote for those curtains, pick the second Broadlink as its RF transmitter. You can also change the transmitter later under **Reconfigure**. Each transmitter has its own command queue, and the RM4 Pro workaround is chosen per transmitter.
 
+## Build your own transmitter
+
+Instead of a Broadlink, you can build a small Wi-Fi transmitter with an M5Stack Atom Lite, a CC1101 radio module and ESPHome. The [`hardware/rf-transmitter`](hardware/rf-transmitter/) folder has the parts list, wiring, the ESPHome configuration and a 3D-printable enclosure (STL and OpenSCAD source). It shows up in Home Assistant as a `radio_frequency` transmitter that you pick in RF Blinds like a Broadlink.
+
+<p align="center"><img src="hardware/rf-transmitter/images/rf-transmitter-photo.jpg" alt="DIY RF transmitter with antenna" width="320"></p>
+
 ## Moving to another Home Assistant
 
 Nothing has to be learned again: a remote is identified only by its remote ID, and that ID is in its learned code.
@@ -264,7 +271,7 @@ Broadlink has no public cloud API. And it isn't needed: the app's curtains hold 
 Use the standard cover actions with several targets, an area or a group. The A-OK protocol can also address several channels in one frame. If you need that, please open a feature request.
 
 **Does it work with other RF transmitters than Broadlink?**
-It works with any Home Assistant `radio_frequency` transmitter entity that supports 433.92 MHz OOK. It's tested with a Broadlink RM4 Pro and with an ESPHome device (M5Stack Atom Lite with an FS1000A 433 MHz transmitter, using ESPHome's `ir_rf_proxy` radio frequency platform).
+It works with any Home Assistant `radio_frequency` transmitter entity that supports 433.92 MHz OOK. It's tested with a Broadlink RM4 Pro and with ESPHome devices using ESPHome's `ir_rf_proxy` radio frequency platform: an M5Stack Atom Lite with a CC1101 module (E07-M1101D-SMA), and with an FS1000A transmitter. See [Build your own transmitter](#build-your-own-transmitter).
 
 ## Technical details
 

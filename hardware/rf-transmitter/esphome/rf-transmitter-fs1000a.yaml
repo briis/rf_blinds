@@ -1,0 +1,113 @@
+# RF transmitter for RF Blinds: M5Stack Atom Lite + FS1000A (433.92 MHz)
+#
+# Budget/test variant. Works, but has much less range than the CC1101 build
+# (rf-transmitter-cc1101.yaml), and doesn't fit the 3D-printed enclosure.
+#
+# Wiring (Atom Lite -> FS1000A):
+#   5V  -> VCC
+#   G   -> GND
+#   G25 -> DATA
+# Antenna: 17.3 cm straight wire soldered to the ANT hole.
+#
+# Bonus: the Atom Lite's built-in IR LED (G12) is exposed as an IR emitter.
+# Its range is short (a couple of metres), so point it at the device.
+
+substitutions:
+  name: rf-transmitter
+  friendly_name: RF Transmitter
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: m5stack-atom
+
+logger:
+  level: DEBUG
+  logs:
+    remote_transmitter: DEBUG   # logs every transmission, handy while testing
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: ${friendly_name} Fallback
+    password: !secret fallback_ap_password
+  on_connect:
+    - light.turn_off: status_rgb
+  on_disconnect:
+    - light.turn_on:
+        id: status_rgb
+        red: 100%
+        green: 30%
+        blue: 0%
+        effect: Connecting
+
+captive_portal:
+
+remote_transmitter:
+  - id: rf_tx
+    pin: GPIO25
+    carrier_duty_percent: 100%   # RF: the FS1000A does the modulation
+  - id: ir_tx
+    pin: GPIO12
+    carrier_duty_percent: 50%    # IR: 38 kHz carrier
+
+radio_frequency:
+  - platform: ir_rf_proxy
+    name: RF transmitter
+    frequency: 433.92MHz
+    remote_transmitter_id: rf_tx
+
+infrared:
+  - platform: ir_rf_proxy
+    name: IR emitter
+    remote_transmitter_id: ir_tx
+
+# The RGB LED on top: off when connected, pulses orange if Wi-Fi drops
+light:
+  - platform: esp32_rmt_led_strip
+    id: status_rgb
+    name: Status LED
+    pin: GPIO27
+    num_leds: 1
+    chipset: SK6812
+    channel_colors: GRB
+    default_transition_length: 0s
+    entity_category: config
+    effects:
+      - pulse:
+          name: Connecting
+          transition_length: 500ms
+          update_interval: 500ms
+
+binary_sensor:
+  - platform: gpio
+    name: Button
+    pin:
+      number: GPIO39
+      inverted: true
+    entity_category: diagnostic
+
+sensor:
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    update_interval: 60s
+    entity_category: diagnostic
+  - platform: uptime
+    name: Uptime
+    entity_category: diagnostic
+
+button:
+  - platform: restart
+    name: Restart
+    entity_category: diagnostic
