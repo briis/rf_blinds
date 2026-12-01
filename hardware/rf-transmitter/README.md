@@ -3,8 +3,7 @@
 A small Wi-Fi 433 MHz transmitter that RF Blinds can send through instead of (or alongside) a Broadlink RM4 Pro. It's an M5Stack Atom Lite running ESPHome with an EBYTE CC1101 radio module and an external antenna, in a 3D-printed box that stands on a shelf or hangs on a wall.
 
 <p align="center">
-  <img src="images/enclosure-assembly.png" alt="Assembled enclosure" width="45%">
-  <img src="images/enclosure-section.png" alt="Cut-away view of the enclosure" width="45%">
+  <img src="images/rf-transmitter-photo.jpg" alt="The finished RF transmitter with antenna" width="420">
 </p>
 
 ESPHome 2026.11 exposes the transmitter to Home Assistant as a `radio_frequency` entity, through the `ir_rf_proxy` platform. Select that entity as the RF transmitter when you set up a remote in RF Blinds, and nothing else is needed. The build is in daily use for three kitchen curtains.
@@ -89,6 +88,11 @@ The logger is set to DEBUG, so every command shows up as `Transmitting packed ra
 | [`enclosure/rf_transmitter_base.stl`](enclosure/rf_transmitter_base.stl) | base, print upright |
 | [`enclosure/rf_transmitter_lid.stl`](enclosure/rf_transmitter_lid.stl) | lid, already turned top-side down for printing |
 | [`enclosure/rf_transmitter_enclosure.scad`](enclosure/rf_transmitter_enclosure.scad) | parametric OpenSCAD source |
+
+<p align="center">
+  <img src="images/enclosure-assembly.png" alt="Rendered enclosure" width="45%">
+  <img src="images/enclosure-section.png" alt="Cut-away view of the enclosure" width="45%">
+</p>
 
 Outside size **70 × 46 × 37 mm** (base 34.4 mm, lid 2.4 mm), with rounded corners.
 

@@ -204,7 +204,7 @@ If some curtains are out of range of one Broadlink, add a second one with the co
 
 Instead of a Broadlink, you can build a small Wi-Fi transmitter with an M5Stack Atom Lite, a CC1101 radio module and ESPHome. The [`hardware/rf-transmitter`](hardware/rf-transmitter/) folder has the parts list, wiring, the ESPHome configuration and a 3D-printable enclosure (STL and OpenSCAD source). It shows up in Home Assistant as a `radio_frequency` transmitter that you pick in RF Blinds like a Broadlink.
 
-<p align="center"><img src="hardware/rf-transmitter/images/enclosure-assembly.png" alt="DIY RF transmitter enclosure" width="320"></p>
+<p align="center"><img src="hardware/rf-transmitter/images/rf-transmitter-photo.jpg" alt="DIY RF transmitter with antenna" width="320"></p>
 
 ## Moving to another Home Assistant
 
