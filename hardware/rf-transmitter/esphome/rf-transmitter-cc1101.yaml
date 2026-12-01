@@ -1,0 +1,142 @@
+# RF transmitter for RF Blinds: M5Stack Atom Lite + EBYTE E07-M1101D-SMA (CC1101, 433.92 MHz)
+#
+# Wiring (E07-M1101D pin -> Atom Lite):
+#   1 GND   -> G
+#   2 VCC   -> 3V3  - 3.3 V ONLY, never 5 V
+#   3 GDO0  -> G25  - transmit data
+#   4 CSN   -> G33
+#   5 SCK   -> G22
+#   6 MOSI  -> G19
+#   7 MISO  -> G23
+#   8 GDO2  -> not connected (only needed for receiving)
+# Check the pin numbers against the silkscreen on the module before powering up.
+# Antenna: the external 433 MHz SMA antenna, upright.
+#
+# Bonus: the Atom Lite's built-in IR LED (G12) is exposed as an IR emitter.
+# Its range is short (a couple of metres), so point it at the device.
+
+substitutions:
+  name: rf-transmitter
+  friendly_name: RF Transmitter
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: m5stack-atom
+  # ESPHome may suggest flash/IRAM settings for your particular Atom Lite when
+  # you first install. Add them here if it does, for example:
+  # framework:
+  #   advanced:
+  #     flash_chip: gd
+  #     sram1_as_iram: true
+
+logger:
+  level: DEBUG
+  logs:
+    remote_transmitter: DEBUG   # logs every transmission, handy while testing
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: ${friendly_name} Fallback
+    password: !secret fallback_ap_password
+  on_connect:
+    - light.turn_off: status_rgb
+  on_disconnect:
+    - light.turn_on:
+        id: status_rgb
+        red: 100%
+        green: 30%
+        blue: 0%
+        effect: Connecting
+
+captive_portal:
+
+spi:
+  clk_pin: GPIO22
+  mosi_pin: GPIO19
+  miso_pin: GPIO23
+
+cc1101:
+  id: cc1101_radio
+  cs_pin: GPIO33
+  frequency: 433.92MHz
+  modulation_type: ASK/OOK
+  output_power: 10              # dBm, the module's maximum at 433 MHz
+
+remote_transmitter:
+  - id: rf_tx
+    pin: GPIO25                 # CC1101 GDO0
+    carrier_duty_percent: 100%  # RF: the CC1101 does the modulation
+    on_transmit:
+      then:
+        - cc1101.begin_tx:
+            id: cc1101_radio
+    on_complete:
+      then:
+        - cc1101.begin_rx:
+            id: cc1101_radio
+  - id: ir_tx
+    pin: GPIO12
+    carrier_duty_percent: 50%   # IR: 38 kHz carrier
+
+radio_frequency:
+  - platform: ir_rf_proxy
+    name: RF transmitter
+    frequency: 433.92MHz
+    remote_transmitter_id: rf_tx
+
+infrared:
+  - platform: ir_rf_proxy
+    name: IR emitter
+    remote_transmitter_id: ir_tx
+
+# The RGB LED on top: off when connected, pulses orange if Wi-Fi drops
+light:
+  - platform: esp32_rmt_led_strip
+    id: status_rgb
+    name: Status LED
+    pin: GPIO27
+    num_leds: 1
+    chipset: SK6812
+    channel_colors: GRB
+    default_transition_length: 0s
+    entity_category: config
+    effects:
+      - pulse:
+          name: Connecting
+          transition_length: 500ms
+          update_interval: 500ms
+
+binary_sensor:
+  - platform: gpio
+    name: Button
+    pin:
+      number: GPIO39
+      inverted: true
+    entity_category: diagnostic
+
+sensor:
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    update_interval: 60s
+    entity_category: diagnostic
+  - platform: uptime
+    name: Uptime
+    entity_category: diagnostic
+
+button:
+  - platform: restart
+    name: Restart
+    entity_category: diagnostic
