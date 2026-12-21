@@ -1,3 +1,6 @@
 pytest-homeassistant[radio-frequency]==2026.11.3
 broadlink-async==1.2.1
+# home-assistant-bluetooth pulls habluetooth unpinned; habluetooth 10 dropped
+# util.recover_adapter, which the pytest plugin patches. Pin to HA's version.
+habluetooth==7.1.2
 ruff
